@@ -28,6 +28,7 @@
 #include "slic3r/GUI/Gizmos/GLGizmoEmboss.hpp"
 #include "slic3r/GUI/Gizmos/GLGizmoSVG.hpp"
 #include "slic3r/GUI/Gizmos/GLGizmoMeshBoolean.hpp"
+#include "slic3r/GUI/Gizmos/GLGizmoEdgeFillet.hpp"
 #include "slic3r/GUI/Gizmos/GLGizmoAssembly.hpp"
 #include <initializer_list>
 #include <wx/timer.h>
@@ -215,6 +216,9 @@ void GLGizmosManager::switch_gizmos_icon_filename()
         case(EType::MeshBoolean):
             gizmo->set_icon_filename(m_is_dark ? "toolbar_meshboolean_dark.svg" : "toolbar_meshboolean.svg");
             break;
+        case(EType::EdgeFillet):
+            gizmo->set_icon_filename(m_is_dark ? "toolbar_edge_fillet_dark.svg" : "toolbar_edge_fillet.svg");
+            break;
         case (EType::Measure):
             gizmo->set_icon_filename(m_is_dark ? "toolbar_measure_dark.svg" : "toolbar_measure.svg");
             break;
@@ -257,6 +261,7 @@ bool GLGizmosManager::init()
     m_gizmos.emplace_back(new GLGizmoFlatten(m_parent, m_is_dark ? "toolbar_flatten_dark.svg" : "toolbar_flatten.svg", EType::Flatten));
     m_gizmos.emplace_back(new GLGizmoCut3D(m_parent, m_is_dark ? "toolbar_cut_dark.svg" : "toolbar_cut.svg", EType::Cut));
     m_gizmos.emplace_back(new GLGizmoMeshBoolean(m_parent, m_is_dark ? "toolbar_meshboolean_dark.svg" : "toolbar_meshboolean.svg", EType::MeshBoolean));
+    m_gizmos.emplace_back(new GLGizmoEdgeFillet(m_parent, m_is_dark ? "toolbar_edge_fillet_dark.svg" : "toolbar_edge_fillet.svg", EType::EdgeFillet));
     m_gizmos.emplace_back(new GLGizmoFdmSupports(m_parent, m_is_dark ? "toolbar_support_dark.svg" : "toolbar_support.svg", EType::FdmSupports));
     m_gizmos.emplace_back(new GLGizmoSeam(m_parent, m_is_dark ? "toolbar_seam_dark.svg" : "toolbar_seam.svg", EType::Seam));
     m_gizmos.emplace_back(new GLGizmoFuzzySkin(m_parent, m_is_dark ? "toolbar_fuzzy_skin_paint_dark.svg" : "toolbar_fuzzy_skin_paint.svg", EType::FuzzySkin));
@@ -1591,6 +1596,8 @@ std::string get_name_from_gizmo_etype(GLGizmosManager::EType type)
         return "Cut";
     case GLGizmosManager::EType::MeshBoolean:
         return "MeshBoolean";
+    case GLGizmosManager::EType::EdgeFillet:
+        return "EdgeFillet";
     case GLGizmosManager::EType::FdmSupports:
         return "FdmSupports";
     case GLGizmosManager::EType::Seam:

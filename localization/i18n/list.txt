@@ -437,3 +437,5 @@ src/slic3r/GUI/TaskManager.cpp
 src/slic3r/GUI/Widgets/ProgressDialog.hpp
 src/slic3r/GUI/Widgets/StepCtrl.cpp
 src/slic3r/GUI/Widgets/WebViewHostDialog.cpp
+src/libslic3r/EdgeFillet.cpp
+src/slic3r/GUI/Gizmos/GLGizmoEdgeFillet.cpp

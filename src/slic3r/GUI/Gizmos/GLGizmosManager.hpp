@@ -91,6 +91,7 @@ public:
         Flatten,
         Cut,
         MeshBoolean,
+        EdgeFillet,
         FdmSupports,
         Seam,
         FuzzySkin,
